@@ -5,7 +5,9 @@
   "main": "src/port.ts",
   "types": "src/port.ts",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "echo 'no tests yet'",
+    "build": "tsc"
   },
   "dependencies": {
     "@fluidspec/shared": "workspace:*"

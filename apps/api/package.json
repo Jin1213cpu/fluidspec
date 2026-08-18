@@ -9,6 +9,7 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:watch": "vitest",
     "prisma:generate": "prisma generate",
     "prisma:push": "prisma db push",
     "prisma:migrate": "prisma migrate dev",
@@ -26,6 +27,7 @@
     "fastify": "^5",
     "ioredis": "^5",
     "pino": "^9",
+    "pino-pretty": "^13",
     "zod": "^3.23"
   },
   "devDependencies": {

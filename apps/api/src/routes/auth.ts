@@ -1,7 +1,7 @@
 import { Type } from '@sinclair/typebox'
-import type { FastifyPluginAsyncTypeBox } from '@fastify/type-provider-typebox'
+import type { FastifyPluginAsyncTypebox } from '@fastify/type-provider-typebox'
 
-export const authRoutes: FastifyPluginAsyncTypeBox = async (app) => {
+export const authRoutes: FastifyPluginAsyncTypebox = async (app) => {
   // GET /api/auth/me
   app.get(
     '/me',

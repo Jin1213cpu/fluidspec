@@ -17,6 +17,7 @@
     "clean": "rm -rf node_modules apps/*/node_modules packages/*/node_modules apps/*/dist packages/*/dist"
   },
   "devDependencies": {
+    "@biomejs/biome": "^1.9",
     "typescript": "^5.6"
   },
   "engines": {
