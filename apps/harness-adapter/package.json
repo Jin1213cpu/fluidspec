@@ -1,0 +1,16 @@
+{
+  "name": "@fluidspec/harness-adapter",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/port.ts",
+  "types": "src/port.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fluidspec/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.6"
+  }
+}

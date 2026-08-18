@@ -1,0 +1,38 @@
+{
+  "name": "@fluidspec/api",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/server.ts",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc && tsc-alias",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@fluidspec/shared": "workspace:*",
+    "@fluidspec/harness-adapter": "workspace:*",
+    "@fastify/cors": "^10",
+    "@fastify/type-provider-typebox": "^5",
+    "@prisma/client": "^6",
+    "@sinclair/typebox": "^0.34",
+    "better-auth": "^1",
+    "bullmq": "^5",
+    "fastify": "^5",
+    "ioredis": "^5",
+    "pino": "^9",
+    "zod": "^3.23"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "prisma": "^6",
+    "tsx": "^4",
+    "typescript": "^5.6",
+    "vitest": "^2"
+  }
+}

@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #0B1020;
+  --color-surface: #1A1A3E;
+  --color-accent: #4ADEDE;
+  --color-secondary: #7B5CFF;
+  --color-text: #FFFFFF;
+  --color-muted: #8899BB;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+  padding: 0;
+}
