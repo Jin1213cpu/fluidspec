@@ -91,6 +91,7 @@ model Template {
   category    String   // video, design, code, ops, research...
   authorId    String
   status      String   @default("draft") // draft, pending_review, published, deprecated, rejected, unpublished
+  rejectReason String? // 审核拒绝原因
   inputs      Json     // TemplateInput[]
   graph       Json     // { nodes: GraphNode[] }
   pricing     Json     // { mode, price, devShare }

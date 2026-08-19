@@ -109,4 +109,149 @@ describe.skipIf(!dbAvailable)('Template Marketplace API', () => {
     const found = body.items.some((t: { id: string }) => t.id === createdTemplateId)
     expect(found).toBe(false)
   })
+
+  it('submit → reject sets rejected with reason', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/templates',
+      payload: {
+        name: '待驳回模板',
+        slug: 'to-be-rejected',
+        category: 'video',
+        inputs: [{ key: 'name', label: '名称', type: 'string', required: true }],
+        graph: { nodes: [{ id: 'n1', agent: 'socratic-spec', input: '{{inputs}}' }] },
+        pricing: { mode: 'free' },
+      },
+    })
+    const { id } = JSON.parse(res.body)
+
+    await app.inject({ method: 'POST', url: `/api/templates/${id}/submit` })
+
+    const rejectRes = await app.inject({
+      method: 'POST',
+      url: `/api/templates/${id}/reject`,
+      payload: { reason: '缺少数值校验规则' },
+    })
+    expect(rejectRes.statusCode).toBe(200)
+    expect(JSON.parse(rejectRes.body).status).toBe('rejected')
+
+    const detailRes = await app.inject({ method: 'GET', url: `/api/templates/${id}` })
+    expect(JSON.parse(detailRes.body).rejectReason).toBe('缺少数值校验规则')
+  })
+
+  it('submit → publish → unpublish sets unpublished', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/templates',
+      payload: {
+        name: '待下架模板',
+        slug: 'to-be-unpublished',
+        category: 'video',
+        inputs: [{ key: 'name', label: '名称', type: 'string' }],
+        graph: { nodes: [{ id: 'n1', agent: 'socratic-spec', input: '{{inputs}}' }] },
+        pricing: { mode: 'free' },
+      },
+    })
+    const { id } = JSON.parse(res.body)
+
+    await app.inject({ method: 'POST', url: `/api/templates/${id}/submit` })
+    await app.inject({ method: 'POST', url: `/api/templates/${id}/publish` })
+
+    const unpubRes = await app.inject({ method: 'POST', url: `/api/templates/${id}/unpublish` })
+    expect(unpubRes.statusCode).toBe(200)
+    expect(JSON.parse(unpubRes.body).status).toBe('unpublished')
+  })
+
+  it('smoke-test passes on valid template', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/templates',
+      payload: {
+        name: '冒烟通过模板',
+        slug: 'smoke-pass',
+        category: 'video',
+        inputs: [{ key: 'name', label: '名称', type: 'string', required: true, default: '测试' }],
+        graph: {
+          nodes: [
+            { id: 'n1', agent: 'socratic-spec', input: '{{inputs}}' },
+            { id: 'n2', agent: 'video-planner', input: '{{n1.output}}' },
+          ],
+        },
+        pricing: { mode: 'credits', price: 50, devShare: 0.7 },
+      },
+    })
+    const { id } = JSON.parse(res.body)
+
+    const smokeRes = await app.inject({ method: 'POST', url: `/api/templates/${id}/smoke-test` })
+    expect(smokeRes.statusCode).toBe(200)
+    const body = JSON.parse(smokeRes.body)
+    expect(body.ok).toBe(true)
+    expect(body.checks.length).toBeGreaterThan(0)
+  })
+
+  it('smoke-test fails on missing node reference', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/templates',
+      payload: {
+        name: '冒烟失败模板',
+        slug: 'smoke-fail',
+        category: 'video',
+        inputs: [{ key: 'name', label: '名称', type: 'string' }],
+        graph: {
+          nodes: [{ id: 'n1', agent: 'socratic-spec', input: '{{n9.output}}' }],
+        },
+        pricing: { mode: 'free' },
+      },
+    })
+    const { id } = JSON.parse(res.body)
+
+    const smokeRes = await app.inject({ method: 'POST', url: `/api/templates/${id}/smoke-test` })
+    const body = JSON.parse(smokeRes.body)
+    expect(body.ok).toBe(false)
+    const graphCheck = body.checks.find(
+      (c: { name: string }) => c.name === 'graph-input-references',
+    )
+    expect(graphCheck.pass).toBe(false)
+  })
+
+  it('reviews: post then list returns it, stats updated', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/templates',
+      payload: {
+        name: '评论模板',
+        slug: 'with-reviews',
+        category: 'video',
+        inputs: [{ key: 'name', label: '名称', type: 'string' }],
+        graph: { nodes: [{ id: 'n1', agent: 'socratic-spec', input: '{{inputs}}' }] },
+        pricing: { mode: 'free' },
+      },
+    })
+    const { id } = JSON.parse(res.body)
+
+    const postRes = await app.inject({
+      method: 'POST',
+      url: `/api/templates/${id}/reviews`,
+      payload: { rating: 5, comment: '很好用' },
+    })
+    expect(postRes.statusCode).toBe(201)
+
+    const postRes2 = await app.inject({
+      method: 'POST',
+      url: `/api/templates/${id}/reviews`,
+      payload: { rating: 4, comment: '不错' },
+    })
+    expect(postRes2.statusCode).toBe(201)
+
+    const listRes = await app.inject({ method: 'GET', url: `/api/templates/${id}/reviews` })
+    const list = JSON.parse(listRes.body)
+    expect(list.total).toBe(2)
+    expect(list.items[0].rating).toBe(4)
+
+    const detailRes = await app.inject({ method: 'GET', url: `/api/templates/${id}` })
+    const detail = JSON.parse(detailRes.body)
+    expect(detail.stats.reviews).toBe(2)
+    expect(detail.stats.rating).toBe(4.5)
+  })
 })
