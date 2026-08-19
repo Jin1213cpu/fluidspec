@@ -13,7 +13,7 @@ interface TemplateItem {
   createdAt: string
 }
 
-const CATEGORY_LABELS: Record<string, string> = {
+export const CATEGORY_LABELS: Record<string, string> = {
   video: '🎬 视频',
   design: '🎨 设计',
   code: '💻 代码',
@@ -23,7 +23,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   other: '📦 其他',
 }
 
-function PricingTag({ pricing }: { pricing: TemplateItem['pricing'] }) {
+export function PricingTag({ pricing }: { pricing: TemplateItem['pricing'] }) {
   if (pricing.mode === 'free') return <span style={{ color: '#4ADEDE' }}>免费</span>
   if (pricing.mode === 'credits')
     return <span style={{ color: '#4ADEDE' }}>{pricing.price} 积分</span>
@@ -83,13 +83,30 @@ export function TemplateStore() {
             }}
           >
             {templates.map((t) => (
-              <article
+              <button
                 key={t.id}
+                type="button"
+                onClick={() => {
+                  window.location.hash = `#/templates/${t.id}`
+                }}
                 style={{
                   background: '#1A1A3E',
                   borderRadius: 12,
                   padding: '1.25rem',
                   border: '1px solid #2A3A5C',
+                  cursor: 'pointer',
+                  transition: 'border-color 0.2s, transform 0.2s',
+                  textAlign: 'left',
+                  color: 'inherit',
+                  fontFamily: 'inherit',
+                }}
+                onMouseEnter={(e) => {
+                  ;(e.currentTarget as HTMLElement).style.borderColor = '#4ADEDE'
+                  ;(e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)'
+                }}
+                onMouseLeave={(e) => {
+                  ;(e.currentTarget as HTMLElement).style.borderColor = '#2A3A5C'
+                  ;(e.currentTarget as HTMLElement).style.transform = 'translateY(0)'
                 }}
               >
                 <div
@@ -122,7 +139,7 @@ export function TemplateStore() {
                     {t.stats?.uses ?? 0} 次使用 · ⭐ {(t.stats?.rating ?? 0).toFixed(1)}
                   </span>
                 </div>
-              </article>
+              </button>
             ))}
           </div>
         </>
