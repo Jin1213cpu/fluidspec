@@ -1,7 +1,7 @@
-import { Type } from '@sinclair/typebox'
 import type { FastifyPluginAsyncTypebox } from '@fastify/type-provider-typebox'
-import { prisma } from '../lib/prisma.js'
 import { TEMPLATE_CATEGORIES } from '@fluidspec/shared'
+import { Type } from '@sinclair/typebox'
+import { prisma } from '../lib/prisma.js'
 
 // ── Schema ──
 const Categories = TEMPLATE_CATEGORIES.map((c) => Type.Literal(c))
@@ -38,11 +38,7 @@ const TemplateCreateBody = Type.Object({
   inputs: Type.Array(TemplateInputSchema),
   graph: Type.Object({ nodes: Type.Array(GraphNodeSchema) }),
   pricing: Type.Object({
-    mode: Type.Union([
-      Type.Literal('free'),
-      Type.Literal('credits'),
-      Type.Literal('subscription'),
-    ]),
+    mode: Type.Union([Type.Literal('free'), Type.Literal('credits'), Type.Literal('subscription')]),
     price: Type.Optional(Type.Number()),
     devShare: Type.Optional(Type.Number()),
   }),
@@ -117,10 +113,7 @@ export const templateRoutes: FastifyPluginAsyncTypebox = async (app) => {
       else where.status = 'published'
 
       if (q) {
-        where.OR = [
-          { name: { contains: q } },
-          { description: { contains: q } },
-        ]
+        where.OR = [{ name: { contains: q } }, { description: { contains: q } }]
       }
 
       const [items, total] = await Promise.all([

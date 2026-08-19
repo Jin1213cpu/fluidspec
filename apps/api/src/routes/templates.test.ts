@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { buildApp } from '../app.js'
 
 // 模板市场测试需要 PostgreSQL。本地没装 Docker/DB 时优雅跳过，

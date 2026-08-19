@@ -1,9 +1,9 @@
-import Fastify from 'fastify'
-import { TypeBoxTypeProvider } from '@fastify/type-provider-typebox'
 import cors from '@fastify/cors'
+import type { TypeBoxTypeProvider } from '@fastify/type-provider-typebox'
+import Fastify from 'fastify'
+import { authRoutes } from './routes/auth.js'
 import { healthRoutes } from './routes/health.js'
 import { projectRoutes } from './routes/projects.js'
-import { authRoutes } from './routes/auth.js'
 import { templateRoutes } from './routes/templates.js'
 
 export async function buildApp() {

@@ -25,7 +25,8 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 function PricingTag({ pricing }: { pricing: TemplateItem['pricing'] }) {
   if (pricing.mode === 'free') return <span style={{ color: '#4ADEDE' }}>免费</span>
-  if (pricing.mode === 'credits') return <span style={{ color: '#4ADEDE' }}>{pricing.price} 积分</span>
+  if (pricing.mode === 'credits')
+    return <span style={{ color: '#4ADEDE' }}>{pricing.price} 积分</span>
   return <span style={{ color: '#7B5CFF' }}>订阅</span>
 }
 
@@ -91,7 +92,9 @@ export function TemplateStore() {
                   border: '1px solid #2A3A5C',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div
+                  style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+                >
                   <span style={{ fontSize: 13, color: '#7B5CFF' }}>
                     {CATEGORY_LABELS[t.category] ?? t.category}
                   </span>

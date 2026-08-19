@@ -1,4 +1,4 @@
-import { Type, type TSchema } from '@sinclair/typebox'
+import { Type } from '@sinclair/typebox'
 
 // ── TaskSpec ──
 export const TaskSpecSchema = Type.Object({
@@ -27,22 +27,24 @@ export type TaskSpec = typeof TaskSpecSchema.static
 
 // ── ExecutionGraph ──
 export const ExecutionGraphSchema = Type.Object({
-  nodes: Type.Array(Type.Object({
-    id: Type.String(),
-    type: Type.String(),
-    agent: Type.String(),
-    input: Type.Any(),
-    output: Type.Optional(Type.Any()),
-    status: Type.Union([
-      Type.Literal('pending'),
-      Type.Literal('running'),
-      Type.Literal('completed'),
-      Type.Literal('failed'),
-      Type.Literal('awaiting_approval'),
-    ]),
-    dependsOn: Type.Array(Type.String()),
-    cost: Type.Optional(Type.Number()),
-  })),
+  nodes: Type.Array(
+    Type.Object({
+      id: Type.String(),
+      type: Type.String(),
+      agent: Type.String(),
+      input: Type.Any(),
+      output: Type.Optional(Type.Any()),
+      status: Type.Union([
+        Type.Literal('pending'),
+        Type.Literal('running'),
+        Type.Literal('completed'),
+        Type.Literal('failed'),
+        Type.Literal('awaiting_approval'),
+      ]),
+      dependsOn: Type.Array(Type.String()),
+      cost: Type.Optional(Type.Number()),
+    }),
+  ),
 })
 
 export type ExecutionGraph = typeof ExecutionGraphSchema.static
@@ -142,11 +144,7 @@ export const GraphNodeSchema = Type.Object({
 export type GraphNode = typeof GraphNodeSchema.static
 
 export const TemplatePricingSchema = Type.Object({
-  mode: Type.Union([
-    Type.Literal('free'),
-    Type.Literal('credits'),
-    Type.Literal('subscription'),
-  ]),
+  mode: Type.Union([Type.Literal('free'), Type.Literal('credits'), Type.Literal('subscription')]),
   price: Type.Optional(Type.Number()), // 积分价（mode=credits 时）
   devShare: Type.Optional(Type.Number({ default: 0.7 })), // 开发者分成比例
 })
@@ -175,11 +173,13 @@ export const TemplateSpecSchema = Type.Object({
     nodes: Type.Array(GraphNodeSchema),
   }),
   pricing: TemplatePricingSchema,
-  stats: Type.Optional(Type.Object({
-    uses: Type.Number({ default: 0 }),
-    rating: Type.Number({ default: 0 }),
-    reviews: Type.Number({ default: 0 }),
-  })),
+  stats: Type.Optional(
+    Type.Object({
+      uses: Type.Number({ default: 0 }),
+      rating: Type.Number({ default: 0 }),
+      reviews: Type.Number({ default: 0 }),
+    }),
+  ),
   derivedFrom: Type.Optional(Type.String()),
   createdAt: Type.String(),
   updatedAt: Type.String(),
