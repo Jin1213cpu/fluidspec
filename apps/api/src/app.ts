@@ -4,6 +4,7 @@ import cors from '@fastify/cors'
 import { healthRoutes } from './routes/health.js'
 import { projectRoutes } from './routes/projects.js'
 import { authRoutes } from './routes/auth.js'
+import { templateRoutes } from './routes/templates.js'
 
 export async function buildApp() {
   const isTest = process.env.NODE_ENV === 'test'
@@ -27,6 +28,7 @@ export async function buildApp() {
   await app.register(healthRoutes, { prefix: '/api' })
   await app.register(projectRoutes, { prefix: '/api/projects' })
   await app.register(authRoutes, { prefix: '/api/auth' })
+  await app.register(templateRoutes, { prefix: '/api/templates' })
 
   return app
 }

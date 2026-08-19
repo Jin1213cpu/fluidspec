@@ -80,3 +80,58 @@ model ComputeRecord {
   @@index([projectId, createdAt])
   @@index([provider, createdAt])
 }
+
+// ── 模板市场 ──
+
+model Template {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  category    String   // video, design, code, ops, research...
+  authorId    String
+  status      String   @default("draft") // draft, pending_review, published, deprecated, rejected, unpublished
+  inputs      Json     // TemplateInput[]
+  graph       Json     // { nodes: GraphNode[] }
+  pricing     Json     // { mode, price, devShare }
+  stats       Json?    // { uses, rating, reviews }
+  version     String   @default("1.0.0")
+  derivedFrom String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  reviews TemplateReview[]
+  usages  TemplateUsage[]
+
+  @@index([category, status])
+  @@index([authorId])
+}
+
+model TemplateReview {
+  id         String   @id @default(cuid())
+  templateId String
+  authorId   String
+  rating     Int      // 1-5
+  comment    String?
+  createdAt  DateTime @default(now())
+
+  template Template @relation(fields: [templateId], references: [id])
+
+  @@index([templateId])
+}
+
+model TemplateUsage {
+  id             String   @id @default(cuid())
+  templateId     String
+  userId         String
+  inputs         Json
+  runId          String?
+  status         String   @default("started") // started, running, completed, failed
+  creditsCharged Float    @default(0)
+  createdAt      DateTime @default(now())
+
+  template Template @relation(fields: [templateId], references: [id])
+
+  @@index([templateId, createdAt])
+  @@index([userId])
+}
