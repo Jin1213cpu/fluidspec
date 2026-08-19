@@ -1,5 +1,5 @@
-import { Type } from '@sinclair/typebox'
 import type { FastifyPluginAsyncTypebox } from '@fastify/type-provider-typebox'
+import { Type } from '@sinclair/typebox'
 
 export const authRoutes: FastifyPluginAsyncTypebox = async (app) => {
   // GET /api/auth/me
@@ -9,11 +9,13 @@ export const authRoutes: FastifyPluginAsyncTypebox = async (app) => {
       schema: {
         response: {
           200: Type.Object({
-            user: Type.Optional(Type.Object({
-              id: Type.String(),
-              email: Type.String(),
-              name: Type.String(),
-            })),
+            user: Type.Optional(
+              Type.Object({
+                id: Type.String(),
+                email: Type.String(),
+                name: Type.String(),
+              }),
+            ),
           }),
         },
       },

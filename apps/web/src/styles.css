@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --color-bg: #0B1020;
-  --color-surface: #1A1A3E;
-  --color-accent: #4ADEDE;
-  --color-secondary: #7B5CFF;
-  --color-text: #FFFFFF;
-  --color-muted: #8899BB;
+  --color-bg: #0b1020;
+  --color-surface: #1a1a3e;
+  --color-accent: #4adede;
+  --color-secondary: #7b5cff;
+  --color-text: #ffffff;
+  --color-muted: #8899bb;
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: "Inter", system-ui, sans-serif;
   background-color: var(--color-bg);
   color: var(--color-text);
   margin: 0;

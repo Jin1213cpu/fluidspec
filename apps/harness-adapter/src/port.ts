@@ -1,4 +1,4 @@
-import type { TaskSpec, ExecutionGraph } from '@fluidspec/shared'
+import type { ExecutionGraph, TaskSpec } from '@fluidspec/shared'
 
 // ── AgentRuntimePort 接口 ──
 // 业务服务只依赖此接口，不依赖任何具体 runtime 实现。

@@ -3,8 +3,9 @@
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": "src",
+    "noUncheckedIndexedAccess": false,
     "paths": {
-      "@fluidspec/shared": ["../../packages/shared/src"],
+      "@fluidspec/shared": ["../../packages/shared/dist"],
       "@fluidspec/harness-adapter": ["../harness-adapter/src"]
     }
   },

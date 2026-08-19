@@ -1,5 +1,5 @@
-import { Type } from '@sinclair/typebox'
 import type { FastifyPluginAsyncTypebox } from '@fastify/type-provider-typebox'
+import { Type } from '@sinclair/typebox'
 
 export const projectRoutes: FastifyPluginAsyncTypebox = async (app) => {
   // GET /api/projects
@@ -8,11 +8,13 @@ export const projectRoutes: FastifyPluginAsyncTypebox = async (app) => {
     {
       schema: {
         response: {
-          200: Type.Array(Type.Object({
-            id: Type.String(),
-            name: Type.String(),
-            createdAt: Type.String(),
-          })),
+          200: Type.Array(
+            Type.Object({
+              id: Type.String(),
+              name: Type.String(),
+              createdAt: Type.String(),
+            }),
+          ),
         },
       },
     },
